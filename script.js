@@ -25,27 +25,37 @@ addButton.addEventListener("click", function () {
 
 function createTask(text, done) {
     const li = document.createElement("li");
-    li.textContent = text;
+
+    const span = document.createElement("span");
+    span.textContent = text;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "❌";
+    deleteBtn.style.border = "none";
+    deleteBtn.style.background = "transparent";
+    deleteBtn.style.cursor = "pointer";
 
     if (done) {
         li.classList.add("done");
     }
 
-    li.addEventListener("click", function () {
+    span.addEventListener("click", function () {
         li.classList.toggle("done");
         saveTasks();
         updateCounter();
     });
 
-    li.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
+    deleteBtn.addEventListener("click", function () {
         li.remove();
         saveTasks();
         updateCounter();
     });
 
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
     taskList.appendChild(li);
 }
+
 
 function saveTasks() {
     const tasks = [];
@@ -64,6 +74,11 @@ function updateCounter() {
 
     taskCounter.textContent = `Tasks left: ${pendingTasks}`;
 }
+
+
+
+
+
 
 
 
